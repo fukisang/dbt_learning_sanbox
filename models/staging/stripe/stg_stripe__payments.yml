@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_stripe__payments
+    description: Staged payments data from stripe.
+    columns:
+      - name: payment_id
+        description: Primary key for payments.
+        tests:
+          - unique
+          - not_null
+      - name: order_id
+        description: Foreign key for stg_jaffle_shop__orders.order_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('stg_jaffle_shop__orders')
+                field: order_id
+      - name: payment_method
+        description: "{{ doc('payments_paymentmethod') }}"
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['credit_card', 'coupon', 'bank_transfer', 'gift_card']
+      - name: status
+        description: "{{ doc('payments_status') }}"
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['success', 'fail']
+      - name: amount
+        description: Payment amount
+      - name: created_at
+        description: This is the time when the payment was created
+        tests:
+          - not_null

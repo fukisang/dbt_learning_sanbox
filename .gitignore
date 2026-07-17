@@ -1,0 +1,19 @@
+.DS_Store
+.env
+.user.yml
+profiles.yml
+
+# dbt artifacts
+target/
+dbt_packages/
+logs/
+
+# Python local environments
+.venv/
+venv/
+learning_venv/
+__pycache__/
+
+# Local credentials
+*.json
+!package-lock.json
